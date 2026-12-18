@@ -1,0 +1,69 @@
+/* Colour direction: warm cream backgrounds, dark brown text; gold and mauve only on the main action buttons (gold only as thin rules elsewhere). */
+:root{--lg-cream:#faf6ef;--lg-cream2:#f3e9d8;--lg-ink:#3b2a22;--lg-mid:#6b5649}
+/* page heroes */
+html body #root .pgh{background:#f7eee0;color:var(--lg-ink);min-height:0;padding:clamp(60px,9vw,110px) 5% clamp(50px,7vw,90px);border-bottom:1px solid rgba(184,146,74,.35)}
+html body #root .pgh-shade{display:none}
+html body #root .pgh-k{color:var(--lg-mid)}html body .pgh-k::before{background:#b8924a}
+html body #root .pgh-h{color:var(--lg-ink)}
+html body #root .pgh-a{color:var(--lg-ink);font-style:italic}
+html body #root .pgh-r{background:#b8924a;height:2px;width:88px}
+html body #root .pgh-s{color:var(--lg-mid)}
+html body #root .pgh .pill.gold{background:#915F6D!important;color:#faf6ef!important;border:1px solid #915F6D!important}
+html body #root .pgh .pill.gold:hover{background:#7d4f5c!important}
+html body #root .pgh .pill.ghl{background:transparent!important;color:var(--lg-ink)!important;border:1px solid #b8924a!important}
+html body #root .pgh .pill.ghl:hover{background:#b8924a!important;color:#faf6ef!important}
+html body #root .pgh-fr img,html body #root .pgh-fr video{box-shadow:0 30px 60px rgba(59,42,34,.18)}
+html body #root .pgh-fr::before{border-color:rgba(184,146,74,.7)}
+html body #root .pgh.nofr .pgh-in{grid-template-columns:1fr;max-width:1100px}
+html body #root .pgh.nofr .pgh-c{max-width:760px}
+html body #root .pgh .ew::before{color:rgba(59,42,34,.12)}
+/* Live Engraving: How It Works */
+html body #root section.hw2s[style]{background:var(--lg-cream2)!important;color:var(--lg-ink)}
+html body #root .hw2s::before{display:none}
+html body #root .hw2 .hw2-hd p{color:var(--lg-mid)!important}
+html body #root .hw2 .hw2-hd h2{color:var(--lg-ink)!important}
+html body #root .hw2 .hw2-hd h2>span:not(.lw),html body #root .hw2 .hw2-hd h2>span .lw{color:var(--lg-ink)!important}
+html body #root .hw2 .hs{background:#fffcf8!important;border:1px solid rgba(184,146,74,.35)!important;color:var(--lg-ink)}
+html body #root .hw2 .hs .n{background:#e9dcc3;color:var(--lg-ink)}
+html body #root .hw2 .hs h3{color:var(--lg-ink)}
+html body #root .hw2 .hs p{color:var(--lg-mid)}
+html body #root .hw2 .hs .lk{color:var(--lg-ink);border-color:#b8924a}
+html body #root .hw2 .hs .cl span,html body #root .hw2 .pz4 span{background:transparent;border:1px solid rgba(59,42,34,.25);color:var(--lg-ink)}
+html body #root .hw2 .pz4 i{background:rgba(59,42,34,.07);color:var(--lg-ink)}
+html body #root .hw2.live .hw2-n b{-webkit-text-stroke:1.5px rgba(59,42,34,.35)}
+html body #root .hw2.live .hw2-n b.on{color:rgba(59,42,34,.07)}
+html body #root .hw2.live .hw2-rail{background:rgba(59,42,34,.14)}
+html body #root .hw2.live .hw2-rail u{background:#b8924a;box-shadow:0 0 12px 3px rgba(184,146,74,.6)}
+html body #root .hw2.live .hs{background:transparent!important;border:0!important}
+/* Live Engraving: examples, closing */
+html body #root section#engrave[style]{background:var(--lg-cream)!important}
+/* Champagne cart: what's included, add-ons */
+html body #root section#inc[style]{background:var(--lg-cream2)!important;color:var(--lg-ink)!important}
+html body #root section#inc p,html body #root section#inc span{color:var(--lg-ink)!important}
+html body #root section#inc p:first-child{color:var(--lg-mid)!important}
+html body #root section#inc b.gold{color:var(--lg-ink)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html body #root section#addons[style]{background:var(--lg-cream)!important}
+html body #root .ccadd .tile{background:#fffcf8}
+html body #root .ccadd .tile:empty{display:none}
+html body #root .ccadd .tile p:empty{display:none}
+html body #root .ccadd a.tile[style]{background:#fffcf8!important;color:var(--lg-ink)!important;border:1px solid rgba(184,146,74,.4)}
+html body #root .ccadd a.tile[style] div{color:var(--lg-mid)!important}
+html body #root .ccadd a.tile[style] .pill{background:#915F6D!important;color:#faf6ef!important}
+/* closing banner */
+html body #root .ctag{background:var(--lg-cream2)!important;padding:110px 5%}
+html body #root .ctag-box{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
+html body #root .ctag-box p{color:var(--lg-mid)}
+html body #root .ctag-box h2{color:var(--lg-ink)!important}
+html body #root .ctag-box a{background:#915F6D;color:#faf6ef;border:1px solid #915F6D}
+/* shop band */
+html body #root section.vband[style]{background:var(--lg-cream2)!important}
+html body #root .hw2 .hw2-hd h2 span{color:var(--lg-ink)!important}
+html body #root .exc{--bg:#fffcf8!important;--fg:#3b2a22!important;--ac:#b8924a!important}
+html body #root .exc:nth-child(even){--bg:#f6ecdc!important}
+html body #root section#inc svg [stroke="#faf6ef"]{stroke:#3b2a22!important}
+html body #root section#inc svg path[fill="rgba(255,255,255,.1)"]{fill:rgba(255,255,255,.55)!important}
+
+/* laser-writing watermark behind every page */
+.brand-fixed{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1200px,96vw);height:auto;pointer-events:none;z-index:25;max-width:none;filter:none}
+@media (max-width:700px){.brand-fixed{width:150vw}}
+@media (prefers-reduced-motion:reduce){.brand-fixed{display:none}}

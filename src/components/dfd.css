@@ -1,0 +1,22 @@
+.s3-all {
+  position: fixed;
+  right: 32px;
+  top: 50%;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(15px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+.s3-all.on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 768px) {
+  .s3-all {
+    right: 16px;
+  }
+}
