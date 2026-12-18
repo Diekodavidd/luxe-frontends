@@ -143,7 +143,7 @@ export default function MobileStory() {
 
         .mh-hero-image {
           position: relative;
-          margin: 31px 4% 0;
+          margin: 31px 4% 30px 4%;
           overflow: hidden;
           background: #eee5da;
           border: 1px solid rgba(170, 134, 71, .3);
@@ -328,13 +328,12 @@ export default function MobileStory() {
         <span className="mh-rule" aria-hidden="true" />
 
         <p className="mh-sub">
-          Houston’s live laser engraving experience and champagne cart.
-          Thoughtful details, personal touches, and moments worth keeping.
+          Houston’s live laser engraving bar and champagne cart.
         </p>
 
         <div className="mh-b">
           <A href="Contact.dc.html#enquire" className="lx-btn lx-btn-main">
-            Inquire About Your Event
+            Inquire
           </A>
           <A href="Shop.dc.html" className="lx-btn lx-btn-line">
             Shop the Collection
