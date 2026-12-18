@@ -173,7 +173,7 @@ html body .hw.stk4 .hs .eg2{font-family:"Bodoni Moda","Playfair Display",serif!i
 @media (max-width:640px){html body .hw.stk4 .hs{padding:30px 22px 28px;min-height:0;top:calc(76px + var(--i,0)*18px)}html body .hw.stk4 .hs .n{position:static;width:48px;height:48px;font-size:20px;margin-bottom:14px}}
 
 /* sticky enquire bar */
-html body .eqbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:40;transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:18px;padding:10px 12px 10px 26px;background:rgba(63,36,50,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#f3ebdf;border:1px solid rgba(217,184,119,.45);box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+html body .eqbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:40;transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:18px;padding:10px 12px 10px 26px;background:#915F6D;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#f3ebdf;border:1px solid rgba(217,184,119,.45);box-shadow:0 18px 40px rgba(0,0,0,.28);font-size:14px;letter-spacing:.16em;text-transform:uppercase}
 html body .eqbar.on{transform:translate(-50%,0)}
 html body .eqbar a.eqb{display:inline-flex;align-items:center;min-height:44px;padding:0 26px;background:#d9b877;color:#3f2432;letter-spacing:.2em;font-size:13px}
 @media (max-width:640px){html body .eqbar{left:0;right:0;bottom:0;transform:translateY(140%);justify-content:space-between;padding:10px 12px 12px 18px}html body .eqbar.on{transform:none}}

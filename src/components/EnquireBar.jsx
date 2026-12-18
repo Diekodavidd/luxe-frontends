@@ -18,7 +18,7 @@ export default function EnquireBar() {
   return (
     <div className={on ? 'eqbar on' : 'eqbar'} role="region" aria-label="Enquire">
       <span>{pathname === '/champagne-cart' ? 'Book the champagne cart' : pathname === '/' ? 'Live engraving and champagne cart' : 'Live engraving for your event'}</span>
-      <A href={'Contact.dc.html#' + tag} className="eqb">Enquire</A>
+      <A href={'Contact.dc.html#' + tag} className="eqb">Inquire</A>
     </div>
   );
 }
