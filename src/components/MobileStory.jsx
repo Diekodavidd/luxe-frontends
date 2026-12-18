@@ -167,10 +167,10 @@ export default function MobileStory() {
           <h1>
             <span className="mh-w"><motion.span variants={calm ? still : rise} style={{ display: 'inline-block' }}>Luxe</motion.span></span>
             <span className="mh-w"><motion.span variants={calm ? still : rise} style={{ display: 'inline-block' }}>Gatherings</motion.span></span>
-            <motion.em variants={F}>live engraving &amp; champagne cart</motion.em>
+            {/* <motion.em variants={F}>live engraving &amp; champagne cart</motion.em> */}
           </h1>
           <motion.span className="mh-rule" aria-hidden="true" variants={F}><i /></motion.span>
-          <motion.p className="mh-sub" variants={F}>Houston{'\u2019'}s live laser engraving bar and champagne cart, made for celebrations worth keeping.</motion.p>
+          <motion.p className="mh-sub" variants={F}>Houston{'\u2019'}s live laser engraving bar and champagne cart.</motion.p>
           <motion.div className="mh-b" variants={F}>
             <A href="Contact.dc.html#enquire" className="lx-btn lx-btn-main">Inquire</A>
             <A href="Shop.dc.html" className="lx-btn lx-btn-line">Shop the Collection</A>
