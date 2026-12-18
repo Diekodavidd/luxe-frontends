@@ -1,12 +1,12 @@
 
 import React from 'react';
+import { motion } from 'framer-motion';
 import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
 import { A } from '../dc/runtime.jsx';
 import SwipeGallery from './SwipeGallery.jsx';
 
 const HERO_IMAGE =
-  'https://res.cloudinary.com/zy7u4nqi/image/upload/v1797575769/Copy_of_CBA1BD7B-74DB-47BE-AB22-FA61051FEDBD_dmyejt.png';
-
+  'https://res.cloudinary.com/zy7u4nqi/image/upload/v1797594750/Copy_of_IMG_1128_dkdbeb.jpg'
 const SEC = [
   [
     '01 / LIVE LASER ENGRAVING',
@@ -47,6 +47,48 @@ const GAL = [
   ['i', 'laser-jose-bracelet', 'Made in Minutes'],
   ['i', 'gift-bag', 'Gift Wrapped'],
 ];
+
+// Smooth entrance from below.
+const fadeUp = {
+  hidden: {
+    opacity: 0,
+    y: 30,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+// Soft image reveal.
+const imageReveal = {
+  hidden: {
+    opacity: 0,
+    scale: 1.04,
+  },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      duration: 1.1,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+// Stagger children for a more natural sequence.
+const stagger = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.16,
+    },
+  },
+};
 
 export default function MobileStory() {
   return (
@@ -164,7 +206,7 @@ export default function MobileStory() {
           gap: 12px;
           padding: 12px 14px;
           background: #f5efe6;
-          color:transparent;
+          color: transparent;
           font-size: 9px;
           letter-spacing: .17em;
           text-transform: uppercase;
@@ -304,91 +346,142 @@ export default function MobileStory() {
             padding: 75px 8%;
           }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+          .mh * {
+            scroll-behavior: auto !important;
+          }
+        }
       `}</style>
 
       {/* HERO */}
       <div className="mh-hero">
-        {/* <p className="mh-eyebrow">Thoughtfully made. Beautifully remembered.</p> */}
- <div className="mh-hero-image">
-        <img
-          src={HERO_IMAGE}
-          alt="The Luxe Gatherings live engraving setup, featuring the personalised counter, jewellery display and event tent"
-          fetchPriority="high"
-        />
-        <div className="mh-image-caption">
-          <span>The Luxe Gatherings experience</span>
-          <span>01 — 03</span>
-        </div>
+        <motion.div
+          className="mh-hero-image"
+          variants={imageReveal}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <motion.img
+            src={HERO_IMAGE}
+            alt="The Luxe Gatherings live engraving setup, featuring the personalised counter, jewellery display and event tent"
+            fetchPriority="high"
+            initial={{ scale: 1.08 }}
+            animate={{ scale: 1 }}
+            transition={{
+              duration: 1.5,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          />
+
+          <div className="mh-image-caption">
+            <span>The Luxe Gatherings experience</span>
+            <span>01 — 03</span>
+          </div>
+        </motion.div>
+
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.h1 variants={fadeUp}>
+            Luxe Gatherings
+          </motion.h1>
+
+          <motion.span
+            className="mh-rule"
+            aria-hidden="true"
+            variants={fadeUp}
+          />
+
+          <motion.p className="mh-sub" variants={fadeUp}>
+            Houston’s live laser engraving bar and champagne cart.
+          </motion.p>
+
+          <motion.div className="mh-b" variants={fadeUp}>
+            <A href="Contact.dc.html#enquire" className="lx-btn lx-btn-main">
+              Inquire
+            </A>
+
+            <A href="Shop.dc.html" className="lx-btn lx-btn-line">
+              Shop the Collection
+            </A>
+          </motion.div>
+        </motion.div>
       </div>
-        <h1>
-          Luxe Gatherings
-          {/* <em>Made personal.</em> */}
-        </h1>
-
-        <span className="mh-rule" aria-hidden="true" />
-
-        <p className="mh-sub">
-          Houston’s live laser engraving bar and champagne cart.
-        </p>
-
-        <div className="mh-b">
-          <A href="Contact.dc.html#enquire" className="lx-btn lx-btn-main">
-            Inquire
-          </A>
-          <A href="Shop.dc.html" className="lx-btn lx-btn-line">
-            Shop the Collection
-          </A>
-        </div>
-      </div>
-
-     
 
       {/* SERVICES */}
       {SEC.map(([k, a, b, p, href, cta, img, alt]) => (
-        <div className="mh-sec" key={k}>
-          <p className="mh-k">{k}</p>
+        <motion.div
+          className="mh-sec"
+          key={k}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.18 }}
+          variants={stagger}
+        >
+          <motion.p className="mh-k" variants={fadeUp}>
+            {k}
+          </motion.p>
 
-          <h2>
+          <motion.h2 variants={fadeUp}>
             {a}<em>{b}</em>
-          </h2>
+          </motion.h2>
 
-          <p className="mh-p">{p}</p>
+          <motion.p className="mh-p" variants={fadeUp}>
+            {p}
+          </motion.p>
 
-          <A href={href} className="mh-l">
-            {cta} <FiArrowRight />
-          </A>
+          <motion.div variants={fadeUp}>
+            <A href={href} className="mh-l">
+              {cta} <FiArrowRight />
+            </A>
+          </motion.div>
 
-          <img
+          <motion.img
             className="mh-ph"
             src={`/assets/photos/${img}.jpg`}
             alt={alt}
             loading="lazy"
+            variants={imageReveal}
           />
-        </div>
+        </motion.div>
       ))}
 
-      {/* GALLERY */}
-      <div className="mh-end">
-        <p className="mh-k">A LOOK INSIDE OUR WORLD</p>
+      {/* GALLERY / CLOSING SECTION */}
+      <motion.div
+        className="mh-end"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={stagger}
+      >
+        <motion.p className="mh-k" variants={fadeUp}>
+          A LOOK INSIDE OUR WORLD
+        </motion.p>
 
-        <h2>
+        <motion.h2 variants={fadeUp}>
           Make It a <em>Luxe Gathering.</em>
-        </h2>
+        </motion.h2>
 
-        <p className="mh-p">
+        <motion.p className="mh-p" variants={fadeUp}>
           A glimpse into our recent celebrations, from champagne carts
           dressed for the occasion to personalised keepsakes made for
           guests in minutes.
-        </p>
+        </motion.p>
 
-        <SwipeGallery items={GAL} />
+        <motion.div variants={fadeUp}>
+          <SwipeGallery items={GAL} />
+        </motion.div>
 
-        <div className="mh-b">
+        <motion.div className="mh-b" variants={fadeUp}>
           <A href="Gallery.dc.html" className="lx-btn lx-btn-main">
             View Event Gallery <FiArrowUpRight />
           </A>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }
