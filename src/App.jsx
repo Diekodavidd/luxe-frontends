@@ -11,6 +11,8 @@ import ForgotPassword from './pages/ForgotPassword.jsx';
 import LazyVideos from './components/LazyVideos.jsx';
 import Motion from './components/Motion.jsx';
 import BrandBackdrop from './components/BrandBackdrop.jsx';
+import EnquireBar from './components/EnquireBar.jsx';
+
 
 const Home = lazy(() => import('./pages/Home.jsx'));
 const Shop = lazy(() => import('./pages/Shop.jsx'));
@@ -54,6 +56,7 @@ export default function App() {
     <>
       <ScrollProgress />
       <ScrollManager />
+            <EnquireBar />
       <Motion />
       {!location.pathname.startsWith('/admin') && <BrandBackdrop opacity={location.pathname === '/' ? 0.12 : 0.22} />}
       <LazyVideos />
