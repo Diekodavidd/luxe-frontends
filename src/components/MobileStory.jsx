@@ -212,7 +212,7 @@ export default function MobileStory() {
         </motion.div>
       </motion.div>
 
-      <A href="Contact.dc.html#enquire" className="mh-pill" style={{ opacity: pill ? 1 : 0, pointerEvents: pill ? "auto" : "none", transition: "opacity .35s", transform: "translateX(-50%)" }}>Inquire <FiArrowUpRight /></A>
+      {/* <A href="Contact.dc.html#enquire" className="mh-pill" style={{ opacity: pill ? 1 : 0, pointerEvents: pill ? "auto" : "none", transition: "opacity .35s", transform: "translateX(-50%)" }}>Inquire <FiArrowUpRight /></A> */}
     </section>
   );
 }
