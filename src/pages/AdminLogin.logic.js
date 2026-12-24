@@ -1,0 +1,12 @@
+import { DCLogic } from '../dc/runtime.jsx';
+import { api, adminApi } from '../lib/api.js';
+/* Interaction logic for the AdminLogin page (state + derived values). */
+export default class Component extends DCLogic {
+constructor(p){super(p);this.state={email:'',pw:'',show:false,ee:'',pe:'',reset:false,done:false,busy:false,sum:null,sumErr:false,resetBusy:false};}
+summary(){const t=this.state.sum;if(!t)return{sumLine:this.state.sumErr?'Your dashboard has the latest orders and bookings.':'Checking for new orders and bookings...'};
+const n=t.newOrders||0,b=t.awaitingQuote||0,m=t.unreadEnquiries||0,pl=(c,w)=>c+' '+w+(c===1?'':'s');const parts=[];
+if(n)parts.push(pl(n,'new order'));if(b)parts.push(pl(b,'booking request')+' waiting');if(m)parts.push(pl(m,'unread enquiry').replace('enquirys','enquiries').replace('enquiry','enquiry'));
+return{sumLine:parts.length?parts.join(' and ')+'.':'You are all caught up. Nothing new needs attention right now.'};}
+renderVals(){const s=this.state;
+const go=()=>{const ee=/\S+@\S+\.\S+/.test(s.email)?'':'Enter a valid email address.',pe=s.pw.length>=8?'':'Password must be at least 8 characters.';this.setState({ee,pe,done:false});if(ee||pe||s.busy)return;this.setState({busy:true});api('/auth/login',{method:'POST',body:{email:s.email,password:s.pw}}).then(r=>{if(!r.user||r.user.role!=='admin'){this.setState({busy:false,pe:'This account does not have admin access.'});return;}try{localStorage.setItem('lg_admin','1');localStorage.setItem('lg_admin_token',r.token)}catch(e){}this.setState({done:true,busy:false,sum:null,sumErr:false});adminApi('/stats').then(t=>this.setState({sum:t})).catch(()=>this.setState({sumErr:true}));}).catch(x=>this.setState({busy:false,pe:x.message||'Sign in failed.'}));};
+return{email:s.email,pw:s.pw,setEmail:e=>this.setState({email:e.target.value,ee:''}),setPw:e=>this.setState({pw:e.target.value,pe:''}),emailErr:s.ee,pwErr:s.pe,ptype:s.show?'text':'password',toggle:()=>this.setState({show:!s.show}),toggleLabel:s.show?'Hide':'Show',forgot:()=>{if(!/\S+@\S+\.\S+/.test(s.email)){this.setState({ee:'Enter your email above first, then tap Forgot password.'});return;}api('/auth/forgot',{method:'POST',body:{email:s.email}}).catch(()=>{}).then(()=>this.setState({reset:true}));},resetMsg:s.reset,submit:e=>{if(e&&e.preventDefault)e.preventDefault();go();},done:s.done,notDone:!s.done,signLabel:s.busy?'Signing in...':'Sign in',busy:s.busy,...this.summary()};}}

@@ -1,0 +1,20 @@
+import { DCLogic } from '../dc/runtime.jsx';
+import { clearCart, FONT_LABELS, getLastOrder, ICON_LABELS, money } from '../lib/cart.js';
+import { api, currentUser } from '../lib/api.js';
+/* Interaction logic for the CheckoutConfirmed page (state + derived values). */
+export default class Component extends DCLogic {
+constructor(p){super(p);let g=false;try{g=localStorage.getItem('lg_guest')==='1'&&localStorage.getItem('lg_auth')!=='1';if(!g)localStorage.setItem('lg_auth','1')}catch(e){}this._g=g;
+const qs=new URLSearchParams(window.location.search);const last=getLastOrder();
+const num=qs.get('order')||'';const pi=qs.get('pi')||(qs.get('payment_intent')||'');
+this._num=num;this._pi=pi;this._tries=0;
+this.state={menu:false,order:last&&last.number===num?last:null,num,phase:num&&pi?'checking':'none',msg:''};
+if(num&&pi)this.verify();}
+/* Ask the server (which asks Stripe). Nothing on this page is trusted from the URL: it only shows "confirmed" when the server says paid. */
+verify(){api('/orders/confirm',{method:'POST',body:{number:this._num,paymentIntentId:this._pi}}).then(r=>{
+if(r.paid){try{clearCart();localStorage.removeItem('lg_resume');}catch(e){}this.setState({order:r.order,phase:'paid'});return;}
+if(r.status==='processing'&&this._tries<12){this._tries++;this.setState({order:r.order,phase:'checking',msg:'Your bank is still processing the payment. This can take a moment.'});setTimeout(()=>this.verify(),3000);return;}
+this.setState({order:r.order,phase:'failed',msg:r.message||'Your payment was not completed, so you have not been charged for this order.'});
+}).catch(err=>this.setState({phase:'failed',msg:(err&&err.message)||'We could not confirm your payment.'}));}
+gv(){const g=!!this._g;return{guest:g,member:!g,homeHref:g?'Main.dc.html':'Welcome.dc.html',acctHref:g?'Auth.dc.html':'Welcome.dc.html',acctLabel:g?'Sign in':'My account'}} menuVals(){const o=!!this.state.menu;return{menu:o,openMenu:()=>this.setState({menu:true}),closeMenu:()=>this.setState({menu:false}),signOut:()=>{try{localStorage.removeItem('lg_auth');localStorage.removeItem('lg_token');localStorage.removeItem('lg_user');localStorage.removeItem('lg_guest')}catch(e){}},menuCls:o?'mn open':'mn',menuPE:o?'auto':'none',menuOp:o?'1':'0',menuTx:o?'none':'translateX(-100%)',menuLTx:o?'none':'translateX(-28px)',menuVis:o?'visible':'hidden',menuDelay:o?'0s':'.5s'};}
+renderVals(){const o=this.state.order||{};const ph=this.state.phase,e=o.estimate||null;const fd=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});return{...this.gv(),...this.menuVals(),isPaid:ph==='paid',checking:ph==='checking',notPaid:ph==='failed'||ph==='none',noOrder:ph==='none',stateMsg:this.state.msg,barW:ph==='paid'?'112%':'78%',payMark:ph==='paid'?'\u2713 PAYMENT':'3 PAYMENT',payCol:ph==='paid'?'#9a7326':'#3d2937',confCol:ph==='paid'?'#3d2937':'#8b7683',retry:()=>{this._tries=0;this.setState({phase:'checking',msg:''});this.verify();},hasEst:!!e,estShip:e?fd(e.shipFrom)+' \u2013 '+fd(e.shipTo):'',estArrive:e?fd(e.deliverFrom)+' \u2013 '+fd(e.deliverTo):'',isEvent:o.method==='event',trackHref:'/account/orders/detail?n='+encodeURIComponent(o.number||this.state.num||''),next:[['STEP 01','We engrave it','Your piece is engraved by laser, then checked by hand.'],['STEP 02','We pack and ship','You get a tracking link by email as soon as it leaves us.'],['STEP 03','It arrives','Delivered to your door or to your event on the day.']].map(([n,t,b],i)=>({n,t,b,delay:'-'+(i*1.7)+'s'})),items:(o.items||[]).map(i=>({name:i.name,qty:i.qty,meta:'"'+i.text+'"'+(i.date?' · '+i.date:'')+' · '+(ICON_LABELS[i.icon]||'No symbol')+' · '+(FONT_LABELS[i.font]||'Script'),price:money(i.unitPrice*i.qty)})),orderLine:'ORDER #'+(o.number||this.state.num||'')+' CONFIRMED',firstName:(o.name||'').split(' ')[0]||'friend',mailLine:'Your payment went through. A receipt and confirmation are on their way to '+(o.email||'your email')+'.',total:money(o.total),paidLine:'Paid securely with Stripe.'};}
+}

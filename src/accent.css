@@ -1,0 +1,19 @@
+/* Only the last word of a heading is set apart: italic, in gold, written in letter by letter like a pen. */
+:root{--acc-col:#b0524b}
+html body #root :is(.hd,.lx-h2,.s3-h,.hv-h,.hv-h1,.d,.ctag-box h2,h1,h2,h3,.pgh) em,
+html body #root :is(h1,h2,h3,.hd,.lx-h2,.s3-h,.hv-h) .acc{font-style:normal!important;color:inherit!important;font-weight:inherit!important}
+html body #root .ew.acc,html body #root .acc-w{font-family:inherit!important;font-style:italic!important;color:var(--acc-col)!important;text-transform:inherit!important}
+html body #root .aw,html body #root .aw .lt{font-family:inherit!important;font-style:italic!important;font-weight:inherit!important;color:var(--acc-col)!important;-webkit-text-fill-color:var(--acc-col)!important}
+html body #root .ew.acc b{white-space:nowrap}
+.aw{display:inline-block;white-space:nowrap;padding-right:.08em}
+.aw .lt{display:inline-block;opacity:0;clip-path:inset(-.25em 100% -.35em -.05em)}
+.aw.lit .lt{animation:ltwrite .46s cubic-bezier(.4,.1,.3,1) calc(var(--base,0s) + var(--i) * 150ms) both}
+@keyframes ltwrite{
+  0%{opacity:1;clip-path:inset(-.25em 100% -.35em -.05em);text-shadow:0 0 14px rgba(235,70,60,.95)}
+  80%{text-shadow:0 0 8px rgba(235,70,60,.45)}
+  100%{opacity:1;clip-path:inset(-.25em -.2em -.35em -.05em);text-shadow:0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.aw .lt{opacity:1;clip-path:none;animation:none!important}}
+/* the accent word is never visible before it is engraved: hidden from first paint until the heading has been set up (safety reveal if scripts never run) */
+html body #root :is(section h2,h1.pgh-h):not([data-m]) :is(em,.acc){visibility:hidden;animation:accShow 0s 2.6s forwards}
+@keyframes accShow{to{visibility:visible}}
+@media (prefers-reduced-motion:reduce){html body #root :is(section h2,h1.pgh-h):not([data-m]) :is(em,.acc){visibility:visible;animation:none}}

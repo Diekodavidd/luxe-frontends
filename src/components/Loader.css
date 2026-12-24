@@ -1,0 +1,13 @@
+.lg-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#faf6ef;color:#b8924a}
+.lg-loader__ring{position:relative;width:120px;height:120px}
+.lg-loader__ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.lg-loader__track{fill:none;stroke:rgba(184,146,74,.22);stroke-width:2}
+.lg-loader__arc{fill:none;stroke:#b8924a;stroke-width:3;stroke-linecap:round;stroke-dasharray:90 240;transform-origin:60px 60px;animation:lgSpin 1.4s cubic-bezier(.6,.1,.3,.9) infinite}
+.lg-loader__mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:34px;letter-spacing:.06em;animation:lgPulse 2s ease-in-out infinite}
+.lg-loader__name{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:15px;letter-spacing:.42em;text-transform:uppercase;color:#3b2a22}
+.lg-loader__line{width:120px;height:2px;background:linear-gradient(90deg,transparent,#d9b972,transparent);background-size:200% 100%;animation:lgShine 1.6s linear infinite}
+.lg-loader--out{opacity:0;transition:opacity .45s ease;pointer-events:none}
+@keyframes lgSpin{to{transform:rotate(360deg)}}
+@keyframes lgPulse{50%{opacity:.55}}
+@keyframes lgShine{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.lg-loader__arc,.lg-loader__mono,.lg-loader__line{animation:none}}
